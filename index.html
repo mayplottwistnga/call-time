@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUFFER — Multiplayer Party Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="background-decoration decoration-one"></div>
+  <div class="background-decoration decoration-two"></div>
+
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">✳</span>
+      PUFFER<span class="logo-dot">.</span>
+    </a>
+
+    <div class="nav-right">
+      <span class="online-indicator"></span>
+      <span class="online-label">MULTIPLAYER PARTY GAME</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen home-screen">
+
+      <div class="hero">
+        <div class="eyebrow">
+          <span>✦</span> THE ULTIMATE PARTY GAME
+        </div>
+
+        <h1>PLAY TOGETHER.<br><span>STAY ALIVE.</span></h1>
+
+        <p class="hero-description">
+          Gather your friends, enter the arena, and see who survives.
+          Only one player can win.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="createRoomBtn">
+            CREATE A ROOM <span>↗</span>
+          </button>
+
+          <button class="btn btn-secondary" id="joinRoomBtn">
+            JOIN A ROOM
+          </button>
+        </div>
+
+        <div class="game-info">
+          <div class="info-item">
+            <strong>2–8</strong>
+            <span>PLAYERS</span>
+          </div>
+          <div class="info-divider"></div>
+          <div class="info-item">
+            <strong>1</strong>
+            <span>WINNER</span>
+          </div>
+          <div class="info-divider"></div>
+          <div class="info-item">
+            <strong>∞</strong>
+            <span>FUN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-preview">
+        <div class="preview-card">
+          <div class="preview-top">
+            <span class="preview-label">THE ARENA</span>
+            <span class="preview-status">● WAITING FOR PLAYERS</span>
+          </div>
+
+          <div class="preview-players">
+            <div class="player-bubble bubble-one">🐡</div>
+            <div class="player-bubble bubble-two">🐙</div>
+            <div class="player-bubble bubble-three">🦀</div>
+            <div class="player-bubble bubble-four">🐬</div>
+            <div class="player-bubble bubble-five">🦈</div>
+          </div>
+
+          <div class="preview-bottom">
+            <span>YOUR FRIENDS ARE WAITING.</span>
+            <span>ARE YOU IN?</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- JOIN ROOM SCREEN -->
+    <section id="joinScreen" class="screen form-screen hidden">
+
+      <button class="back-btn" id="backFromJoin">← BACK</button>
+
+      <div class="form-card">
+        <div class="form-icon">🔑</div>
+        <div class="eyebrow">JOIN YOUR FRIENDS</div>
+        <h2>ENTER ROOM CODE</h2>
+        <p>Ask the host for the room code to join their game.</p>
+
+        <label for="roomCodeInput">ROOM CODE</label>
+        <input
+          type="text"
+          id="roomCodeInput"
+          maxlength="6"
+          placeholder="ABC123"
+          autocomplete="off"
+        >
+
+        <label for="joinNameInput">YOUR NICKNAME</label>
+        <input
+          type="text"
+          id="joinNameInput"
+          maxlength="16"
+          placeholder="Enter nickname"
+          autocomplete="off"
+        >
+
+        <button class="btn btn-primary full-width" id="confirmJoinBtn">
+          JOIN ROOM ↗
+        </button>
+
+        <p class="error-message" id="joinError"></p>
+      </div>
+
+    </section>
+
+    <!-- LOBBY SCREEN -->
+    <section id="lobbyScreen" class="screen lobby-screen hidden">
+
+      <div class="lobby-header">
+        <div>
+          <div class="eyebrow">GAME LOBBY</div>
+          <h2>WAITING ROOM<span class="logo-dot">.</span></h2>
+          <p>Get your friends ready. The game is about to begin.</p>
+        </div>
+
+        <button class="btn btn-outline" id="leaveRoomBtn">
+          LEAVE ROOM
+        </button>
+      </div>
+
+      <div class="lobby-grid">
+
+        <div class="lobby-main">
+
+          <div class="room-code-card">
+            <div>
+              <span class="room-code-label">YOUR ROOM CODE</span>
+              <h3 id="displayRoomCode">------</h3>
+              <span class="room-code-hint">SHARE THIS CODE WITH YOUR FRIENDS</span>
+            </div>
+
+            <button class="copy-btn" id="copyCodeBtn" title="Copy room code">
+              <span>▣</span> COPY
+            </button>
+          </div>
+
+          <div class="players-heading">
+            <div>
+              <h3>PLAYERS</h3>
+              <span id="playerCount">1 / 8 PLAYERS</span>
+            </div>
+            <span class="waiting-badge">● WAITING</span>
+          </div>
+
+          <div class="players-grid" id="playersGrid">
+            <!-- Players generated by JavaScript -->
+          </div>
+
+        </div>
+
+        <aside class="lobby-sidebar">
+
+          <div class="settings-card">
+            <h3>GAME SETTINGS</h3>
+
+            <div class="setting-row">
+              <span>Game mode</span>
+              <strong>ELIMINATION</strong>
+            </div>
+
+            <div class="setting-row">
+              <span>Max players</span>
+              <strong>8 PLAYERS</strong>
+            </div>
+
+            <div class="setting-row">
+              <span>Round timer</span>
+              <strong>15 SECONDS</strong>
+            </div>
+
+            <div class="setting-row">
+              <span>Room privacy</span>
+              <strong>PRIVATE</strong>
+            </div>
+          </div>
+
+          <div class="host-card">
+            <div class="host-icon">♛</div>
+            <div>
+              <strong>HOST CONTROLS</strong>
+              <p id="hostMessage">Waiting for players to get ready.</p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full-width" id="startGameBtn" disabled>
+            WAITING FOR PLAYERS
+          </button>
+
+          <p class="start-hint" id="startHint">
+            The host can start once everyone is ready.
+          </p>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <!-- GAME SCREEN PLACEHOLDER -->
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="eyebrow">THE ARENA IS OPEN</div>
+      <h2>LET THE GAMES BEGIN<span class="logo-dot">.</span></h2>
+      <p>Game interface coming next.</p>
+      <button class="btn btn-secondary" id="returnLobbyBtn">
+        RETURN TO LOBBY
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>PUFFER © 2026</span>
+    <span>MADE FOR FRIENDS. BUILT FOR CHAOS.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
